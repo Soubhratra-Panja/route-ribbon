@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a GPX track into a printable elevation profile.">
+  <title>Route Ribbon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">GPX elevation profiles</p>
+      <h1>Route Ribbon</h1>
+      <p>Turn a GPS track into an elevation profile you can print.</p>
+    </header>
+
+    <section class="controls" aria-label="Route controls">
+      <label class="upload">Open a GPX file
+        <input id="file" type="file" accept=".gpx,application/gpx+xml">
+      </label>
+      <button id="sample" type="button">Load sample</button>
+      <button id="print" type="button" disabled>Print / Save PDF</button>
+    </section>
+    <p id="status" class="status" role="status">The sample is loading. GPX files are processed on this device.</p>
+
+    <article id="route-card" hidden>
+      <h2 id="route-name"></h2>
+      <dl class="stats">
+        <div><dt>Distance</dt><dd id="distance"></dd></div>
+        <div><dt>Recorded ascent</dt><dd id="ascent"></dd></div>
+        <div><dt>High point</dt><dd id="high"></dd></div>
+      </dl>
+      <figure>
+        <canvas id="profile" width="1600" height="840" role="img" aria-label="Elevation profile"></canvas>
+        <figcaption>Distance along the track in kilometres. Elevation in metres.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <noscript>Enable JavaScript to draw the route profile.</noscript>
+  <script src="route.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, sans-serif;
+  background: #f3efdf;
+  color: #20312b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(68rem, 100% - 2rem); margin: 0 auto; padding: 3.75rem 0; }
+header { margin-bottom: 2rem; }
+h1, h2, p, figure, dd { margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1; }
+h1 { font-size: clamp(3.5rem, 10vw, 8rem); letter-spacing: -.075em; margin-bottom: .85rem; }
+h2 { font-size: clamp(2rem, 6vw, 3.75rem); overflow-wrap: anywhere; }
+.label, dt { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.label { margin-bottom: .65rem; color: #94422d; }
+.controls { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+button, .upload {
+  border: 1px solid #315548;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: .65rem .95rem;
+  cursor: pointer;
+}
+.upload { position: relative; background: #203e33; color: #fff; }
+.upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+button:hover:enabled { background: #e6e0ce; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, .upload:focus-within { outline: 3px solid #a74d32; outline-offset: 3px; }
+.status { font-size: .9rem; margin: .65rem 0 1.5rem; min-height: 1.5em; }
+article { background: #fffdf5; border: 1px solid #c8c6b6; padding: clamp(1rem, 4vw, 2.75rem); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.5rem 0; }
+.stats div { border-top: 1px solid #a9b2a3; padding-top: .6rem; }
+dd { font-size: clamp(1.05rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; }
+canvas { display: block; width: 100%; height: auto; }
+figcaption { font-size: .85rem; color: #49584f; margin-top: .55rem; }
+@media (max-width: 32rem) {
+  main { padding: 2.5rem 0; }
+}
+@media print {
+  :root { background: white; color: #18241e; }
+  main { width: 100%; padding: 0; }
+  header, .controls, .status { display: none; }
+  article { border: 0; padding: 0; break-inside: avoid; }
+  canvas { print-color-adjust: exact; }
+}
