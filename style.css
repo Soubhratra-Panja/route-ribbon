@@ -35,6 +35,7 @@ article { background: #fffdf5; border: 1px solid #c8c6b6; padding: clamp(1rem, 4
 .stats div { border-top: 1px solid #a9b2a3; padding-top: .6rem; }
 dd { font-size: clamp(1.05rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; }
 canvas { display: block; width: 100%; height: auto; }
+#climb { color: #963519; font-weight: 650; margin-top: .6rem; }
 figcaption { font-size: .85rem; color: #49584f; margin-top: .55rem; }
 @media (max-width: 32rem) {
   main { padding: 2.5rem 0; }

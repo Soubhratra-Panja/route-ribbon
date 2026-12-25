@@ -73,7 +73,46 @@ function profileOf(segments) {
   return { distance, ascent, low, high, lines, gaps };
 }
 
-function draw(canvas, profile) {
+// On a piecewise-linear profile, a window's gain changes slope only when
+// either endpoint crosses a recorded point. Scan both sets of breakpoints.
+function steepestClimb(lines, km = 0.5) {
+  if (!Number.isFinite(km) || km <= 0) throw new RangeError('Choose a positive distance.');
+  let best = null;
+  for (const line of lines) {
+    const points = [];
+    for (const point of line) {
+      if (points.at(-1)?.distance === point.distance) points.pop();
+      points.push(point);
+    }
+    if (points.length < 2) continue;
+    const first = points[0].distance;
+    const last = points.at(-1).distance;
+    for (const offset of [0, km]) {
+      let index = 1;
+      function heightAt(position) {
+        while (index < points.length - 1 && points[index].distance < position) index++;
+        const a = points[index - 1], b = points[index];
+        const t = (position - a.distance) / (b.distance - a.distance);
+        return a.elevation + t * (b.elevation - a.elevation);
+      }
+      for (const point of points) {
+        const start = point.distance - offset;
+        const end = start + km;
+        if (start < first - 1e-10 || end > last + 1e-10) continue;
+        const gain = offset === 0 ? heightAt(end) - point.elevation : point.elevation - heightAt(start);
+        if (gain <= 1e-8) continue;
+        if (!best || gain > best.gain + 1e-8 ||
+            (Math.abs(gain - best.gain) <= 1e-8 && start < best.start)) {
+          best = { start: Math.max(first, start), end: Math.min(last, end), gain,
+            grade: gain / (km * 10), points };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+function draw(canvas, profile, climb) {
   const context = canvas.getContext('2d');
   const left = 150;
   const top = 44;
@@ -133,6 +172,20 @@ function draw(canvas, profile) {
     for (const point of line.slice(1)) context.lineTo(x(point.distance), y(point.elevation));
     context.stroke();
   }
+  if (climb) {
+    context.save();
+    context.beginPath();
+    context.rect(x(climb.start), top, x(climb.end) - x(climb.start), bottom - top);
+    context.clip();
+    context.fillStyle = 'rgba(191, 77, 24, 0.10)';
+    context.fillRect(left, top, right - left, bottom - top);
+    context.strokeStyle = '#b33f16';
+    context.lineWidth = 12;
+    context.beginPath();
+    for (const point of climb.points) context.lineTo(x(point.distance), y(point.elevation));
+    context.stroke();
+    context.restore();
+  }
 }
 
 function sampleRoute() {
@@ -158,7 +211,14 @@ function startApp() {
 
   function render(route) {
     const profile = profileOf(route.segments);
-    draw(canvas, profile);
+    const climb = steepestClimb(profile.lines);
+    draw(canvas, profile, climb);
+    const summary = byId('climb');
+    summary.hidden = !climb;
+    summary.textContent = climb
+      ? 'Steepest 500 m · ' + climb.start.toFixed(2) + '–' + climb.end.toFixed(2) +
+        ' km · +' + climb.gain.toFixed(1) + ' m · ' + climb.grade.toFixed(1) + '% average grade'
+      : '';
     byId('route-name').textContent = route.name;
     byId('distance').textContent = profile.distance.toFixed(2) + ' km';
     byId('ascent').textContent = Math.round(profile.ascent) + ' m';
@@ -195,4 +255,4 @@ function startApp() {
 }
 
 if (typeof document !== 'undefined') startApp();
-if (typeof module !== 'undefined') module.exports = { distanceBetween, profileOf, sampleRoute };
+if (typeof module !== 'undefined') module.exports = { distanceBetween, profileOf, sampleRoute, steepestClimb };

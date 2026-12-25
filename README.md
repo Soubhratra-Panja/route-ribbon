@@ -8,7 +8,9 @@ Download or clone the repository and open `index.html` in a modern browser. A fi
 
 The app reads GPX track segments with elevation in metres. It adds the distance within each recorded segment and leaves breaks in the chart where elevation data is missing. Recorded ascent is the sum of positive elevation changes between consecutive points with elevation, so noisy GPS readings can inflate the total.
 
-To run the calculation tests with Node.js 20 or later:
+The rust-colored highlight marks the **steepest 500 metres** by net elevation gain, with the start, end and average grade printed below the chart. The search slides a fixed half-kilometre window along every continuous section. It interpolates between readings, checks both ends of the window against each track point, and skips breaks. A downhill-only track or a track without a long enough section has no highlight.
+
+Run the calculation tests with Node.js 20 or later.
 
 ```sh
 node --test route.test.cjs
