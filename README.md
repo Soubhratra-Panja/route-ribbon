@@ -1,5 +1,9 @@
 # Route Ribbon
 
+[**Open the elevation profiler →**](https://soubhratra-panja.github.io/route-ribbon/)
+
+[![Open the elevation profiler](interface.jpg)](https://soubhratra-panja.github.io/route-ribbon/)
+
 Route Ribbon turns a GPX track into a printable elevation profile with distance, recorded ascent, and the highest recorded point. It runs entirely in your browser without dependencies or a backend.
 
 ## Run it
